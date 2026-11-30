@@ -1,0 +1,21 @@
+{
+  "name": "codealpha-social-media",
+  "version": "1.0.0",
+  "description": "A simple social media platform for the CodeAlpha internship.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Share posts and connect with people on CodeAlpha Social.">
+  <title>CodeAlpha Social</title>
+  <link rel="stylesheet" href="/assets/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#feed"><span class="brand-mark" aria-hidden="true">CA</span> CodeAlpha Social</a>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation" hidden>
+        <a id="feed-link" href="#feed">Feed</a>
+        <a id="my-profile" href="#feed">My profile</a>
+        <button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="notice" class="alert mt-3 mb-0" role="status" hidden></p>
+    <section id="auth" class="auth-layout" hidden>
+      <div class="auth-intro">
+        <h1>A place to share and connect.</h1>
+        <p>Post what’s on your mind, join the conversation, and follow people you know.</p>
+      </div>
+      <div class="surface auth-card">
+        <div class="auth-switch" aria-label="Account options">
+          <button class="btn" type="button" id="show-login" aria-pressed="true">Log in</button>
+          <button class="btn" type="button" id="show-register" aria-pressed="false">Sign up</button>
+        </div>
+        <h2 id="auth-heading">Log in</h2>
+        <form id="auth-form" aria-labelledby="auth-heading">
+          <label for="username" class="form-label">Username</label>
+          <input class="form-control mb-3" id="username" name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" aria-describedby="username-help">
+          <label for="password" class="form-label">Password</label>
+          <input class="form-control" id="password" name="password" required minlength="8" maxlength="128" type="password" autocomplete="current-password" aria-describedby="password-help">
+          <p id="username-help" class="field-help mb-0 mt-2" hidden>Usernames use 3–24 letters, numbers, or underscores.</p>
+          <p id="password-help" class="field-help mb-0 mt-1" hidden>Passwords must have at least 8 characters.</p>
+          <button id="auth-submit" type="submit" class="btn btn-primary w-100 mt-4">Log in</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="workspace" class="workspace" hidden>
+      <section aria-labelledby="page-title">
+        <section id="profile-card" class="surface profile-card mb-4" hidden></section>
+        <h1 id="page-title" class="page-title">Feed</h1>
+        <form id="composer" class="surface composer mb-4">
+          <label for="post-body" class="form-label fw-semibold">Create a post</label>
+          <textarea id="post-body" class="form-control" name="body" rows="3" maxlength="1000" placeholder="What’s on your mind?" required></textarea>
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-primary" type="submit">Publish post</button>
+          </div>
+        </form>
+        <div id="posts" class="d-grid gap-3"></div>
+      </section>
+      <aside id="people-card" class="surface people-card" aria-labelledby="people-heading" hidden>
+        <h2 id="people-heading">People</h2>
+        <ul id="people" class="list-unstyled mb-0"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <template id="post-template">
+    <article class="surface post-card">
+      <header class="post-header">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <a class="author"></a>
+          <time class="d-block"></time>
+        </div>
+      </header>
+      <p class="post-body"></p>
+      <div class="post-actions">
+        <button class="btn btn-sm like" type="button" aria-pressed="false"></button>
+        <button class="btn btn-sm show-comments" type="button" aria-expanded="false"></button>
+      </div>
+      <section class="comments" aria-label="Comments" hidden>
+        <div class="comment-list d-grid gap-3"></div>
+        <form class="comment-form mt-3">
+          <label class="form-label">Write a comment</label>
+          <div class="comment-input">
+            <input class="form-control" name="body" maxlength="400" required>
+            <button class="btn btn-primary" type="submit">Comment</button>
+          </div>
+        </form>
+      </section>
+    </article>
+  </template>
+</body>
+</html>
